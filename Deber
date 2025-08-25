@@ -1,0 +1,65 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        // 1. Crear el conjunto total de ciudadanos (500 ciudadanos ficticios)
+        HashSet<string> ciudadanos = new HashSet<string>();
+        for (int i = 1; i <= 500; i++)
+        {
+            ciudadanos.Add("Ciudadano " + i);
+        }
+
+        // 2. Crear el conjunto de vacunados con Pfizer (75)
+        HashSet<string> vacunadosPfizer = new HashSet<string>();
+        for (int i = 1; i <= 75; i++)
+        {
+            vacunadosPfizer.Add("Ciudadano " + i);
+        }
+
+        // 3. Crear el conjunto de vacunados con AstraZeneca (75)
+        HashSet<string> vacunadosAstra = new HashSet<string>();
+        for (int i = 50; i < 125; i++)
+        {
+            vacunadosAstra.Add("Ciudadano " + i);
+        }
+
+        // 4. Operaciones de teoría de conjuntos
+
+        // Ciudadanos no vacunados = todos - (Pfizer ∪ AstraZeneca)
+        HashSet<string> noVacunados = new HashSet<string>(ciudadanos);
+        noVacunados.ExceptWith(vacunadosPfizer);
+        noVacunados.ExceptWith(vacunadosAstra);
+
+        // Ciudadanos con ambas dosis = Pfizer ∩ AstraZeneca
+        HashSet<string> ambasDosis = new HashSet<string>(vacunadosPfizer);
+        ambasDosis.IntersectWith(vacunadosAstra);
+
+        // Ciudadanos solo Pfizer = Pfizer - AstraZeneca
+        HashSet<string> soloPfizer = new HashSet<string>(vacunadosPfizer);
+        soloPfizer.ExceptWith(vacunadosAstra);
+
+        // Ciudadanos solo AstraZeneca = AstraZeneca - Pfizer
+        HashSet<string> soloAstra = new HashSet<string>(vacunadosAstra);
+        soloAstra.ExceptWith(vacunadosPfizer);
+
+        // 5. Mostrar resultados
+        Console.WriteLine("📊 Resultados de la campaña de vacunación COVID-19");
+        Console.WriteLine("-------------------------------------------------");
+
+        Console.WriteLine("\n➡ Ciudadanos NO vacunados: " + noVacunados.Count);
+        Console.WriteLine(string.Join(", ", noVacunados.Take(10)) + " ...");
+
+        Console.WriteLine("\n➡ Ciudadanos con ambas dosis: " + ambasDosis.Count);
+        Console.WriteLine(string.Join(", ", ambasDosis));
+
+        Console.WriteLine("\n➡ Ciudadanos SOLO Pfizer: " + soloPfizer.Count);
+        Console.WriteLine(string.Join(", ", soloPfizer.Take(10)) + " ...");
+
+        Console.WriteLine("\n➡ Ciudadanos SOLO AstraZeneca: " + soloAstra.Count);
+        Console.WriteLine(string.Join(", ", soloAstra.Take(10)) + " ...");
+    }
+}
